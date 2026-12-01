@@ -4,13 +4,26 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Fine Arts Examination Portal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg-color: #f2f4f8;
-            --text-primary: #1d1d1f;
-            --text-secondary: #424247;
-            --accent-red: #ff3b30;
-            --font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
+            --bg-primary: #f2f5fa;
+            --bg-secondary: #ffffff;
+            --surface-glass: rgba(255, 255, 255, 0.85);
+            --surface-glass-hover: rgba(255, 255, 255, 0.95);
+            --border-glass: rgba(226, 232, 240, 0.8);
+            --border-highlight: rgba(0, 113, 227, 0.2);
+            --text-primary: #0f172a;
+            --text-secondary: #64748b;
+            --text-muted: #94a3b8;
+            --accent-blue: #0071e3;
+            --accent-indigo: #4f46e5;
+            --accent-emerald: #059669;
+            --accent-rose: #e11d48;
+            --accent-amber: #d97706;
+            --font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
         }
 
         * {
@@ -22,77 +35,381 @@
         }
 
         body {
-            background-color: var(--bg-color);
+            background-color: var(--bg-primary);
             color: var(--text-primary);
             font-family: var(--font-family);
             display: flex;
             flex-direction: column;
             min-height: 100vh;
             overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Ambient Animated Light Mesh Background */
+        .ambient-bg {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            overflow: hidden;
+            pointer-events: none;
+            background: radial-gradient(circle at 50% 0%, #e2e8f0 0%, #f2f5fa 70%);
+        }
+
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(85px);
+            opacity: 0.55;
+            animation: floatOrb 18s ease-in-out infinite alternate;
+        }
+
+        .orb-1 {
+            width: 380px;
+            height: 380px;
+            background: radial-gradient(circle, rgba(0, 113, 227, 0.18), transparent 70%);
+            top: -100px;
+            left: -80px;
+        }
+
+        .orb-2 {
+            width: 340px;
+            height: 340px;
+            background: radial-gradient(circle, rgba(5, 150, 105, 0.15), transparent 70%);
+            bottom: 5%;
+            right: -60px;
+            animation-delay: -6s;
+        }
+
+        .orb-3 {
+            width: 280px;
+            height: 280px;
+            background: radial-gradient(circle, rgba(79, 70, 229, 0.15), transparent 70%);
+            top: 40%;
+            left: 55%;
+            animation-delay: -12s;
+        }
+
+        @keyframes floatOrb {
+            0% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(30px, 25px) scale(1.08); }
+            100% { transform: translate(-20px, -15px) scale(0.95); }
+        }
+
+        /* Subtle Grid Overlay */
+        .grid-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
             background-image: 
-                radial-gradient(circle at 10% 20%, rgba(0, 113, 227, 0.18) 0%, transparent 40%),
-                radial-gradient(circle at 90% 80%, rgba(16, 185, 129, 0.18) 0%, transparent 40%);
-            background-attachment: fixed;
+                linear-gradient(to right, rgba(0, 0, 0, 0.02) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(0, 0, 0, 0.02) 1px, transparent 1px);
+            background-size: 36px 36px;
+            mask-image: radial-gradient(ellipse at center, black 40%, transparent 85%);
+            -webkit-mask-image: radial-gradient(ellipse at center, black 40%, transparent 85%);
         }
 
         .page-container {
             flex: 1;
             width: 100%;
-            max-width: 680px;
+            max-width: 740px;
             margin: 0 auto;
-            padding: 24px 16px 40px 16px;
+            padding: 32px 18px 48px 18px;
             z-index: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 22px;
+        }
+
+        /* Staggered Entrance Animations */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-in {
+            opacity: 0;
+            animation: fadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .delay-1 { animation-delay: 0.08s; }
+        .delay-2 { animation-delay: 0.16s; }
+        .delay-3 { animation-delay: 0.24s; }
+        .delay-4 { animation-delay: 0.32s; }
+
+        /* Header */
+        header {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .portal-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 14px;
+            border-radius: 999px;
+            background: rgba(0, 113, 227, 0.08);
+            border: 1px solid rgba(0, 113, 227, 0.2);
+            color: var(--accent-blue);
+            font-size: 11.5px;
+            font-weight: 700;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+        }
+
+        .pulse-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--accent-emerald);
+            box-shadow: 0 0 10px var(--accent-emerald);
+            animation: pulseGlow 2s infinite;
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.4); opacity: 0.55; }
+        }
+
+        header h1 {
+            font-size: clamp(28px, 5vw, 38px);
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0071e3 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1.15;
+        }
+
+        header p {
+            color: var(--text-secondary);
+            font-size: 14.5px;
+            font-weight: 500;
+        }
+
+        /* Modern News Ticker */
+        .marquee-container {
+            background: var(--surface-glass);
+            border: 1px solid var(--border-glass);
+            border-radius: 16px;
+            padding: 10px 14px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            overflow: hidden;
+            box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.05);
+        }
+
+        .ticker-tag {
+            background: linear-gradient(135deg, #e11d48, #be123c);
+            color: #fff;
+            font-size: 10.5px;
+            font-weight: 800;
+            letter-spacing: 0.6px;
+            text-transform: uppercase;
+            padding: 4px 10px;
+            border-radius: 8px;
+            flex-shrink: 0;
+            box-shadow: 0 4px 12px rgba(225, 29, 72, 0.25);
+        }
+
+        .marquee-track {
+            overflow: hidden;
+            white-space: nowrap;
+            flex: 1;
+            mask-image: linear-gradient(to right, transparent, black 4%, black 96%, transparent);
+            -webkit-mask-image: linear-gradient(to right, transparent, black 4%, black 96%, transparent);
+        }
+
+        .marquee-text {
+            display: inline-block;
+            animation: marquee 28s linear infinite;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-primary);
+            padding-left: 100%;
+        }
+
+        .marquee-container:hover .marquee-text {
+            animation-play-state: paused;
+        }
+
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-100%); }
+        }
+
+        /* Premium White Theme Countdown Timer Card */
+        .countdown-card {
+            background: linear-gradient(160deg, rgba(255, 255, 255, 0.95) 0%, rgba(248, 250, 252, 0.9) 100%);
+            border: 1px solid rgba(0, 113, 227, 0.15);
+            border-radius: 24px;
+            padding: 20px;
+            text-align: center;
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            box-shadow: 
+                0 20px 40px -15px rgba(0, 0, 0, 0.06),
+                inset 0 1px 0 rgba(255, 255, 255, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .countdown-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 113, 227, 0.05), transparent);
+            transform: skewX(-20deg);
+            animation: shimmerSweep 6s infinite;
+            pointer-events: none;
+        }
+
+        @keyframes shimmerSweep {
+            0%, 60% { left: -100%; }
+            100% { left: 200%; }
+        }
+
+        .countdown-header {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+
+        .countdown-title {
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.9px;
+            color: var(--accent-blue);
+        }
+
+        .countdown-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+        }
+
+        .countdown-box {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 14px 6px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+            transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .countdown-box:hover {
+            transform: translateY(-2px);
+            border-color: rgba(0, 113, 227, 0.35);
+            box-shadow: 0 8px 20px rgba(0, 113, 227, 0.08);
+        }
+
+        .countdown-num {
+            font-size: clamp(22px, 4.5vw, 30px);
+            font-weight: 800;
+            background: linear-gradient(180deg, #0f172a 20%, #334155 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-variant-numeric: tabular-nums;
+            line-height: 1.1;
+            transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .countdown-num.tick {
+            transform: scale(1.08);
+        }
+
+        .countdown-label {
+            font-size: 10.5px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: var(--text-secondary);
+            margin-top: 6px;
+        }
+
+        /* Main Schedule Card */
+        .welcome-card {
+            background: var(--surface-glass);
+            border: 1px solid var(--border-glass);
+            border-radius: 26px;
+            padding: 24px 20px;
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.06);
             display: flex;
             flex-direction: column;
             gap: 18px;
         }
 
-        header {
-            text-align: center;
-            margin-top: 10px;
-            margin-bottom: 4px;
-        }
-
-        header h1 {
-            font-size: 28px;
-            font-weight: 800;
-            background: linear-gradient(135deg, #0071e3 0%, #10b981 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            line-height: 1.2;
-        }
-
-        .welcome-card {
-            background: rgba(255, 255, 255, 0.25);
-            border: 1px solid rgba(255, 255, 255, 0.6);
-            border-radius: 24px;
-            padding: 20px 18px;
-            text-align: center;
-            backdrop-filter: blur(25px);
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.05);
+        .welcome-header {
             display: flex;
-            flex-direction: column;
-            gap: 12px;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid var(--border-glass);
         }
 
         .welcome-card h2 {
             font-size: 17px;
             font-weight: 700;
+            color: var(--text-primary);
+            letter-spacing: -0.01em;
+        }
+
+        .reopen-modal-btn {
+            background: rgba(0, 113, 227, 0.06);
+            border: 1px solid rgba(0, 113, 227, 0.15);
+            color: var(--accent-blue);
+            font-family: var(--font-family);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 7px 13px;
+            border-radius: 10px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s ease;
+        }
+
+        .reopen-modal-btn:hover {
+            background: rgba(0, 113, 227, 0.12);
+            transform: translateY(-1px);
         }
 
         .exam-details-box {
-            background: rgba(255, 255, 255, 0.3);
-            border: 1px solid rgba(255, 255, 255, 0.5);
-            border-radius: 16px;
-            padding: 14px;
-            text-align: left;
             display: grid;
             grid-template-columns: 1fr;
             gap: 12px;
-            font-size: 13px;
         }
 
-        @media (min-width: 768px) {
+        @media (min-width: 640px) {
             .exam-details-box {
                 grid-template-columns: 1fr 1fr;
             }
@@ -102,96 +419,235 @@
         }
 
         .detail-row {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 14px 16px;
             display: flex;
             flex-direction: column;
-            gap: 2px;
+            gap: 5px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+            transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .detail-row:hover {
+            background: #ffffff;
+            border-color: rgba(0, 113, 227, 0.3);
+            box-shadow: 0 6px 16px rgba(0, 113, 227, 0.06);
+            transform: translateY(-2px);
         }
 
         .detail-label {
             color: var(--text-secondary);
-            font-weight: 500;
+            font-weight: 600;
             font-size: 11px;
+            letter-spacing: 0.5px;
             text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            gap: 6px;
         }
 
         .detail-value {
             font-weight: 700;
-            font-size: 13.5px;
+            font-size: 14px;
+            color: var(--text-primary);
+            line-height: 1.35;
         }
 
         .highlight-date {
-            color: var(--accent-red) !important;
+            color: var(--accent-rose) !important;
         }
 
-        .marquee-container {
-            background: rgba(255, 255, 255, 0.25);
-            border: 1px solid rgba(255, 255, 255, 0.6);
-            border-radius: 16px;
-            padding: 12px 14px;
-            overflow: hidden;
-            white-space: nowrap;
-            display: flex;
-            align-items: center;
+        .highlight-amber {
+            color: var(--accent-amber);
         }
 
-        .marquee-text {
-            display: inline-block;
-            animation: marquee 35s linear infinite;
-            font-size: 13.5px;
-            font-weight: 600;
+        /* Quick Action Bar on Main Page */
+        .page-actions {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+            margin-top: 4px;
         }
 
-        @keyframes marquee {
-            0% { transform: translateX(0); }
-            100% { transform: translateX(-100%); }
+        @media (min-width: 540px) {
+            .page-actions {
+                grid-template-columns: 1fr 1fr;
+            }
         }
 
-        /* Initial Popup Modal Overlay */
+        /* Premium Modal Overlay */
         .modal-overlay {
             position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.85);
-            backdrop-filter: blur(15px);
+            inset: 0;
+            background: rgba(15, 23, 42, 0.55);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
             z-index: 1000;
             display: flex;
             align-items: center;
             justify-content: center;
             padding: 16px;
-            cursor: pointer;
+            overflow-y: auto;
+            opacity: 1;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal-overlay.closing {
+            opacity: 0;
+            pointer-events: none;
         }
 
         .modal-content {
-            background: rgba(255, 255, 255, 0.95);
-            border-radius: 24px;
+            background: #ffffff;
+            border: 1px solid rgba(226, 232, 240, 1);
+            border-radius: 28px;
             width: 100%;
-            max-width: 620px;
+            max-width: 640px;
             padding: 24px;
             display: flex;
             flex-direction: column;
-            gap: 16px;
-            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
-            animation: modalPop 0.3s ease;
+            gap: 18px;
+            box-shadow: 
+                0 32px 64px -12px rgba(15, 23, 42, 0.18),
+                0 0 0 1px rgba(0, 113, 227, 0.08);
+            animation: modalSpring 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+            margin: auto;
+            position: relative;
         }
 
-        @keyframes modalPop {
-            0% { transform: scale(0.9); opacity: 0; }
-            100% { transform: scale(1); opacity: 1; }
+        @keyframes modalSpring {
+            0% {
+                opacity: 0;
+                transform: scale(0.92) translateY(24px);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        .modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .modal-title-group {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+
+        .modal-subtitle {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: var(--accent-emerald);
         }
 
         .modal-header h3 {
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--text-primary);
+            letter-spacing: -0.02em;
+        }
+
+        .modal-close-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 12px;
+            background: #f1f5f9;
+            border: 1px solid #e2e8f0;
+            color: var(--text-secondary);
             font-size: 18px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+            flex-shrink: 0;
+        }
+
+        .modal-close-btn:hover {
+            background: #e2e8f0;
+            color: var(--text-primary);
+            transform: rotate(90deg);
+        }
+
+        /* Modal Action Buttons */
+        .modal-actions {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+            margin-top: 2px;
+        }
+
+        @media (min-width: 540px) {
+            .modal-actions {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .btn-action {
+            position: relative;
+            overflow: hidden;
+            border: none;
+            border-radius: 16px;
+            padding: 15px 18px;
+            font-family: var(--font-family);
+            font-size: 14px;
             font-weight: 700;
-            text-align: center;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            text-decoration: none;
+            transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
+        }
+
+        .btn-action:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn-action:active {
+            transform: scale(0.97);
+        }
+
+        .btn-tutorial {
+            background: linear-gradient(135deg, #e11d48 0%, #be123c 100%);
+            color: #ffffff;
+            box-shadow: 0 10px 24px -6px rgba(225, 29, 72, 0.4);
+        }
+
+        .btn-tutorial:hover {
+            box-shadow: 0 14px 28px -6px rgba(225, 29, 72, 0.55);
+        }
+
+        .btn-register {
+            background: linear-gradient(135deg, #0071e3 0%, #059669 100%);
+            color: #ffffff;
+            box-shadow: 0 10px 24px -6px rgba(0, 113, 227, 0.35);
+        }
+
+        .btn-register:hover {
+            box-shadow: 0 14px 28px -6px rgba(0, 113, 227, 0.5);
+        }
+
+        .btn-icon {
+            width: 20px;
+            height: 20px;
+            flex-shrink: 0;
         }
 
         /* Landscape Fullscreen Video Overlay */
         #video-fullscreen-overlay {
             position: fixed;
-            top: 0;
-            left: 0;
+            inset: 0;
             width: 100vw;
             height: 100vh;
             background: #000;
@@ -214,47 +670,198 @@
             width: 100%;
             height: 100%;
             border: none;
-            pointer-events: none; /* Blocks user interactions completely */
+            pointer-events: none;
         }
 
         .video-shield {
             position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
+            inset: 0;
             z-index: 2001;
             background: transparent;
         }
 
+        /* Footer */
         footer {
+            position: relative;
+            z-index: 1;
             text-align: center;
-            padding: 18px;
-            font-size: 11.5px;
+            padding: 20px 16px;
+            font-size: 12px;
             color: var(--text-secondary);
-            background: rgba(255, 255, 255, 0.2);
-            border-top: 1px solid rgba(255, 255, 255, 0.4);
+            background: #ffffff;
+            border-top: 1px solid var(--border-glass);
             margin-top: auto;
-            font-weight: 600;
+            font-weight: 500;
+        }
+
+        footer span {
+            color: var(--text-primary);
+            font-weight: 700;
+        }
+
+        /* Mobile compact adjustments */
+        @media (max-width: 420px) {
+            .modal-content {
+                padding: 18px 16px;
+                gap: 14px;
+            }
+            .detail-row {
+                padding: 11px 13px;
+            }
+            .countdown-box {
+                padding: 10px 4px;
+            }
         }
     </style>
 </head>
 <body>
 
+    <!-- Ambient Light Background -->
+    <div class="ambient-bg">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+    <div class="grid-overlay"></div>
+
     <div class="page-container">
-        <header>
+        <header class="animate-in delay-1">
+            <div class="portal-badge">
+                <span class="pulse-dot"></span>
+                Official Examination Portal
+            </div>
             <h1>Fine Arts Examination</h1>
-            <p>Access your examination portal below</p>
+            <p>Schedule, guidelines, and online form fillup portal</p>
         </header>
 
-        <div class="marquee-container">
-            <div class="marquee-text">
-                Fillup: <strong class="highlight-date">8th August, 2027 – 12 September, 2027</strong> &nbsp;&nbsp;|&nbsp;&nbsp; Theory Exam Date: <strong class="highlight-date">09th January, 2028</strong>
+        <!-- Live Ticker -->
+        <div class="marquee-container animate-in delay-2">
+            <span class="ticker-tag">Notice</span>
+            <div class="marquee-track">
+                <div class="marquee-text">
+                    Form Fillup Window: <strong class="highlight-amber">8th August, 2027 – 12 September, 2027</strong> &nbsp;&nbsp;•&nbsp;&nbsp; Theory Exam Date: <strong class="highlight-date">09th January, 2028</strong> &nbsp;&nbsp;•&nbsp;&nbsp; Venue: <strong>South Point School, Guwahati</strong>
+                </div>
             </div>
         </div>
 
-        <div class="welcome-card">
-            <h2>Welcome to Fine Arts Examination FormFillup Portal</h2>
+        <!-- Registration End Date Countdown Timer -->
+        <div class="countdown-card animate-in delay-3">
+            <div class="countdown-header">
+                <span class="pulse-dot"></span>
+                <div class="countdown-title" id="countdown-heading">Registration Closes In • 12th September, 2027</div>
+            </div>
+            <div class="countdown-grid">
+                <div class="countdown-box">
+                    <span class="countdown-num" id="cd-days">00</span>
+                    <span class="countdown-label">Days</span>
+                </div>
+                <div class="countdown-box">
+                    <span class="countdown-num" id="cd-hours">00</span>
+                    <span class="countdown-label">Hours</span>
+                </div>
+                <div class="countdown-box">
+                    <span class="countdown-num" id="cd-mins">00</span>
+                    <span class="countdown-label">Minutes</span>
+                </div>
+                <div class="countdown-box">
+                    <span class="countdown-num" id="cd-secs">00</span>
+                    <span class="countdown-label">Seconds</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Examination Details Card -->
+        <div class="welcome-card animate-in delay-4">
+            <div class="welcome-header">
+                <h2>Examination Schedule & Key Dates</h2>
+                <button type="button" id="openModalBtn" class="reopen-modal-btn">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M9 3v18"/></svg>
+                    Quick Notice
+                </button>
+            </div>
+
+            <div class="exam-details-box">
+                <div class="detail-row">
+                    <span class="detail-label">Start Date & Last Date Form Fillup</span>
+                    <span class="detail-value highlight-date">8th August, 2027 – 12 September, 2027</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Theory Exam Date</span>
+                    <span class="detail-value highlight-date">09th January, 2028</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Practical Exam Date</span>
+                    <span class="detail-value highlight-date">April Last Week or May 1st Week, 2028</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Result & Marksheet Distribution</span>
+                    <span class="detail-value highlight-date">August 2nd or 3rd Week, 2028</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Certificate Distribution</span>
+                    <span class="detail-value highlight-date">November, 2029</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Reporting Time</span>
+                    <span class="detail-value">08:30 am Sunday</span>
+                </div>
+                <div class="detail-row full-width">
+                    <span class="detail-label">Examination Venue</span>
+                    <span class="detail-value">South Point School, Guwahati</span>
+                </div>
+            </div>
+
+            <!-- Action Buttons on Main Page -->
+            <div class="page-actions">
+                <button type="button" class="btn-action btn-tutorial trigger-tutorial">
+                    <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v14l11-7-11-7z"/></svg>
+                    Watch Tutorial Video
+                </button>
+                <a href="https://darpansukla.github.io/Existing-Students-Exam-Form-Fill-up/" class="btn-action btn-register">
+                    <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                    Fill Registration Form
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Automatic Popup Modal -->
+    <div id="examModal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title-group">
+                    <span class="modal-subtitle">Important Announcement</span>
+                    <h3>Fine Arts Examination Portal</h3>
+                </div>
+                <button type="button" id="closeModalBtn" class="modal-close-btn" aria-label="Close popup">✕</button>
+            </div>
+
+            <!-- Modal Registration End Date Countdown Timer -->
+            <div class="countdown-card" style="padding: 14px 16px; border-radius: 18px;">
+                <div class="countdown-header" style="margin-bottom: 10px;">
+                    <span class="pulse-dot"></span>
+                    <div class="countdown-title" id="modal-countdown-heading">Registration Closes In • 12th September, 2027</div>
+                </div>
+                <div class="countdown-grid">
+                    <div class="countdown-box" style="padding: 10px 4px; border-radius: 12px;">
+                        <span class="countdown-num" id="modal-cd-days">00</span>
+                        <span class="countdown-label">Days</span>
+                    </div>
+                    <div class="countdown-box" style="padding: 10px 4px; border-radius: 12px;">
+                        <span class="countdown-num" id="modal-cd-hours">00</span>
+                        <span class="countdown-label">Hours</span>
+                    </div>
+                    <div class="countdown-box" style="padding: 10px 4px; border-radius: 12px;">
+                        <span class="countdown-num" id="modal-cd-mins">00</span>
+                        <span class="countdown-label">Minutes</span>
+                    </div>
+                    <div class="countdown-box" style="padding: 10px 4px; border-radius: 12px;">
+                        <span class="countdown-num" id="modal-cd-secs">00</span>
+                        <span class="countdown-label">Seconds</span>
+                    </div>
+                </div>
+            </div>
+
             <div class="exam-details-box">
                 <div class="detail-row">
                     <span class="detail-label">Start Date & Last Date Form Fillup</span>
@@ -285,44 +892,17 @@
                     <span class="detail-value">South Point School, Guwahati</span>
                 </div>
             </div>
-        </div>
-    </div>
 
-    <!-- First Automatic Popup showing exact match data -->
-    <div id="examModal" class="modal-overlay">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h3>Fine Arts Examination Portal</h3>
-            </div>
-            <div class="exam-details-box" style="background: transparent; border: none; padding: 0;">
-                <div class="detail-row">
-                    <span class="detail-label">Start Date & Last Date Form Fillup</span>
-                    <span class="detail-value highlight-date">8th August, 2027 – 12 September, 2027</span>
-                </div>
-                <div class="detail-row">
-                    <span class="detail-label">Theory Exam Date</span>
-                    <span class="detail-value highlight-date">09th January, 2028</span>
-                </div>
-                <div class="detail-row">
-                    <span class="detail-label">Practical Exam Date</span>
-                    <span class="detail-value highlight-date">April Last Week or May 1st Week, 2028</span>
-                </div>
-                <div class="detail-row">
-                    <span class="detail-label">Result & Marksheet Distribution</span>
-                    <span class="detail-value highlight-date">August 2nd or 3rd Week, 2028</span>
-                </div>
-                <div class="detail-row">
-                    <span class="detail-label">Certificate Distribution</span>
-                    <span class="detail-value highlight-date">November, 2029</span>
-                </div>
-                <div class="detail-row">
-                    <span class="detail-label">Reporting Time</span>
-                    <span class="detail-value">08:30 am Sunday</span>
-                </div>
-                <div class="detail-row full-width">
-                    <span class="detail-label">Venue</span>
-                    <span class="detail-value">South Point School, Guwahati</span>
-                </div>
+            <!-- Popup Action Buttons -->
+            <div class="modal-actions">
+                <button type="button" id="watchTutorialBtn" class="btn-action btn-tutorial trigger-tutorial">
+                    <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v14l11-7-11-7z"/></svg>
+                    Watch Tutorial Video
+                </button>
+                <a href="https://darpansukla.github.io/Existing-Students-Exam-Form-Fill-up/" id="fillFormBtn" class="btn-action btn-register">
+                    <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                    Fill Registration Form
+                </a>
             </div>
         </div>
     </div>
@@ -336,21 +916,25 @@
     </div>
 
     <footer>
-        This application Design & Developed by Darpan Sukla
+        This application Design & Developed by <span>Darpan Sukla</span>
     </footer>
 
     <script src="https://www.youtube.com/iframe_api"></script>
     <script>
         let player;
         const modal = document.getElementById('examModal');
+        const closeModalBtn = document.getElementById('closeModalBtn');
+        const openModalBtn = document.getElementById('openModalBtn');
         const videoOverlay = document.getElementById('video-fullscreen-overlay');
+        const tutorialTriggers = document.querySelectorAll('.trigger-tutorial');
+        const registrationUrl = "https://darpansukla.github.io/Existing-Students-Exam-Form-Fill-up/";
 
         function onYouTubeIframeAPIReady() {
             player = new YT.Player('youtube-player', {
-                videoId: 'IV6XZ7rduFY', // Current Video ID
+                videoId: 'IV6XZ7rduFY',
                 playerVars: {
-                    'autoplay': 1,
-                    'mute': 1,           // Required for mobile browsers to autoplay successfully
+                    'autoplay': 0,
+                    'mute': 1,
                     'controls': 0,
                     'disablekb': 1,
                     'modestbranding': 1,
@@ -366,32 +950,56 @@
         }
 
         function onPlayerReady(event) {
-            // Unmute automatically once the player has started to allow sound if desired
-            event.target.playVideo();
+            // Player initialized and ready
         }
 
-        // Tap anywhere on popup to start video, trigger fullscreen, and lock to landscape mode
-        modal.addEventListener('click', () => {
+        // Smooth Modal Close & Reopen UX
+        function closeModal() {
+            modal.classList.add('closing');
+            setTimeout(() => {
+                modal.style.display = 'none';
+                modal.classList.remove('closing');
+            }, 280);
+        }
+
+        function openModal() {
+            modal.style.display = 'flex';
+        }
+
+        closeModalBtn.addEventListener('click', closeModal);
+        openModalBtn.addEventListener('click', openModal);
+
+        // Close modal when clicking backdrop outside modal-content
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                closeModal();
+            }
+        });
+
+        // Start Tutorial Video in Fullscreen Landscape
+        function startTutorialVideo() {
             modal.style.display = 'none';
             videoOverlay.style.display = 'flex';
 
             if (player && typeof player.playVideo === 'function') {
-                player.unMute(); // Unmute sound on user interaction
+                player.unMute();
                 player.seekTo(0);
                 player.playVideo();
             }
 
-            // Force browser fullscreen view
             if (videoOverlay.requestFullscreen) {
                 videoOverlay.requestFullscreen().catch(() => {});
             } else if (videoOverlay.webkitRequestFullscreen) {
                 videoOverlay.webkitRequestFullscreen();
             }
 
-            // Lock screen orientation to landscape mode if supported by device browser
             if (screen.orientation && typeof screen.orientation.lock === 'function') {
                 screen.orientation.lock('landscape').catch(() => {});
             }
+        }
+
+        tutorialTriggers.forEach(btn => {
+            btn.addEventListener('click', startTutorialVideo);
         });
 
         // Automatically redirect to registration link when video finishes
@@ -400,9 +1008,59 @@
                 if (document.fullscreenElement) {
                     document.exitFullscreen().catch(() => {});
                 }
-                window.location.href = "https://darpansukla.github.io/Existing-Students-Exam-Form-Fill-up/";
+                window.location.href = registrationUrl;
             }
         }
+
+        // Registration End Date Countdown Timer Logic (Target: 12th September, 2027)
+        const regEndDate = new Date("September 12, 2027 23:59:59").getTime();
+
+        function animateValue(id, value) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            if (el.textContent !== value) {
+                el.textContent = value;
+                el.classList.remove('tick');
+                void el.offsetWidth; // trigger reflow
+                el.classList.add('tick');
+            }
+        }
+
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const distance = regEndDate - now;
+            const headingText = distance > 0 ? "Registration Closes In • 12th September, 2027" : "Registration Window Closed";
+
+            document.getElementById('countdown-heading').textContent = headingText;
+            document.getElementById('modal-countdown-heading').textContent = headingText;
+
+            if (distance <= 0) {
+                ['cd-days', 'cd-hours', 'cd-mins', 'cd-secs', 'modal-cd-days', 'modal-cd-hours', 'modal-cd-mins', 'modal-cd-secs'].forEach(id => {
+                    document.getElementById(id).textContent = "00";
+                });
+                return;
+            }
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            const pad = (n) => String(n).padStart(2, '0');
+
+            animateValue('cd-days', pad(days));
+            animateValue('cd-hours', pad(hours));
+            animateValue('cd-mins', pad(minutes));
+            animateValue('cd-secs', pad(seconds));
+
+            animateValue('modal-cd-days', pad(days));
+            animateValue('modal-cd-hours', pad(hours));
+            animateValue('modal-cd-mins', pad(minutes));
+            animateValue('modal-cd-secs', pad(seconds));
+        }
+
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
     </script>
 </body>
 </html>
